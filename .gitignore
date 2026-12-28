@@ -1,0 +1,19 @@
+# Gizli ayarlar & API anahtarları (ASLA commit etme!)
+settings.json
+.env
+.env.*
+
+# Python / ortam / önbellek
+__pycache__/
+*.py[cod]
+venv/
+pip-cache/
+
+# Tarayıcı profili, modeller, geçici çıktılar ve raporlar
+chrome-cdp-profile/
+ollama-models/
+tmp/
+reports/
+
+# Büyük ikili dosya (GitHub 100 MB sınırı)
+bin/stockfish

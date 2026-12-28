@@ -1,6 +1,17 @@
 # AI Web Oyun Test & İpucu Ajanı (`/sgoinfre`)
 
+> Chrome için hızlı görüntü/ses destekli AI oyun test ve satranç ajanı (Gemini Vision + yerel Stockfish 19 + X11/CDP kontrolü).
+>
+> *Fast multimodal AI game test & chess assistant agent for Chrome (Gemini Vision + local Stockfish 19 + X11/CDP control).*
+
 Tüm kodlar, Python sanal ortamı (`venv`), önbellek, geçici ekran görüntüleri, ses kayıtları, Chrome CDP profili ve test raporları `/home/ahelman` kotasını harcamamak için **`/sgoinfre/ahelman/ai-game-agent`** dizininde tutulur.
+
+## Öne Çıkan Özellikler
+
+- **Çift Chrome Modu:** X11 (`mss` + XTest + kalıcı `Display`) ve CDP (`--remote-debugging-port=9222`).
+- **Hızlı Satranç Motoru Modu:** Yerel **Stockfish 19** sıcak (kalıcı) süreçte çalışır; `64/64` piksel sınıflandırması ve animasyon kararlılık filtresiyle doğrulanmış konumlarda VLM beklemeden anında hamle üretir.
+- **Gemini Multimodal + Yedekli Model Zinciri:** Kalıcı HTTP oturumu ve düşük gecikmeli `thinking_budget` ile hem ekran görüntüsünü hem oyun sesini (PipeWire `.monitor`) birlikte analiz eder.
+- **Güvenlik Korumaları:** X11 odak kilidi, sol üst köşe `(0, 0)` acil durdurma (drag dahil tuş bırakma garantisi), 2-tık başarısızlığında otomatik `drag` yedeği ve 4-deneme takılma sınırı.
 
 ## Başlatma
 
